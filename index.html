@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="https://eburon.ai/assets/icon-eburon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eburon Voice Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'eburon-bg': 'rgb(var(--eburon-bg) / <alpha-value>)',
+              'eburon-bg-end': 'rgb(var(--eburon-bg-end) / <alpha-value>)',
+              'eburon-panel': 'rgb(var(--eburon-panel) / <alpha-value>)',
+              'eburon-fg': 'rgb(var(--eburon-fg) / <alpha-value>)',
+              'eburon-accent': 'rgb(var(--eburon-accent) / <alpha-value>)',
+              'eburon-accent-dark': 'rgb(var(--eburon-accent-dark) / <alpha-value>)',
+              'eburon-ok': 'rgb(var(--eburon-ok) / <alpha-value>)',
+              'eburon-warn': 'rgb(var(--eburon-warn) / <alpha-value>)',
+              'eburon-border': 'rgb(var(--eburon-border) / <alpha-value>)',
+            },
+            borderRadius: {
+              'xl': '12px',
+            }
+          },
+        },
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --eburon-bg: 247 249 252; /* #f7f9fc */
+            --eburon-bg-end: 235 240 245; /* #ebf0f5 */
+            --eburon-panel: 255 255 255; /* #ffffff */
+            --eburon-fg: 17 23 35; /* #111723 */
+            --eburon-border: 226 232 240; /* #e2e8f0 */
+            --eburon-accent: 77 174 255; /* #4daeff */
+            --eburon-accent-dark: 50 150 255; 
+            --eburon-ok: 34 197 94; /* #22c55e */
+            --eburon-warn: 245 158 11; /* #f59e0b */
+        }
+        html.dark {
+            --eburon-bg: 11 14 19; /* #0b0e13 */
+            --eburon-bg-end: 8 10 15; /* #080a0f */
+            --eburon-panel: 17 23 35; /* #111723 */
+            --eburon-fg: 232 238 247; /* #e8eef7 */
+            --eburon-border: 45 55 72; /* #2d3748 */
+            --eburon-accent: 99 191 255; /* #63bfff */
+            --eburon-accent-dark: 77 174 255; /* #4daeff */
+            --eburon-ok: 52 222 156; /* #34de9c */
+            --eburon-warn: 255 180 84; /* #ffb454 */
+        }
+
+        body {
+            font-family: 'Roboto Flex', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+            background-color: rgb(var(--eburon-bg));
+            color: rgb(var(--eburon-fg));
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: -1;
+            animation: grain 8s steps(10) infinite;
+        }
+
+        html.dark body::before {
+             background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.04"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+        }
+        :not(html.dark) body::before {
+            background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23000000" fill-opacity="0.04"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+        }
+
+        @keyframes grain {
+          0%, 100% { transform:translate(0, 0) }
+          10% { transform:translate(-5%, -10%) }
+          20% { transform:translate(-15%, 5%) }
+          30% { transform:translate(7%, -25%) }
+          40% { transform:translate(-5%, 25%) }
+          50% { transform:translate(-15%, 10%) }
+          60% { transform:translate(15%, 0%) }
+          70% { transform:translate(0%, 15%) }
+          80% { transform:translate(3%, 35%) }
+          90% { transform:translate(-10%, 10%) }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgb(var(--eburon-panel) / 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgb(var(--eburon-border));
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgb(var(--eburon-border) / 0.8);
+        }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.27.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@supabase/supabase-js": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
+  }
+}
+</script>
+<script src="https://apis.google.com/js/api.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-gradient-to-br from-eburon-bg to-eburon-bg-end">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
